@@ -1,0 +1,286 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="24.0.0">
+  <diagram name="Complete SSD - Arm Disarm" id="complete-arm">
+    <mxGraphModel dx="2200" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Complete Sequence Diagram - Arm/Disarm System (UC7)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;Includes: Main Success + Alternative Flows + Exception Handling&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="1200" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="actor" value="&lt;b&gt;User&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="120" width="40" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="actor-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="119.5" y="1800" as="sourcePoint" />
+            <mxPoint x="119.5" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="system" value="&lt;b&gt;:System&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="120" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="system-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="619.5" y="1800" as="sourcePoint" />
+            <mxPoint x="619.5" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="db" value="&lt;b&gt;:Database&lt;/b&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="120" width="100" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="db-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1069.5" y="1800" as="sourcePoint" />
+            <mxPoint x="1069.5" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="devices" value="&lt;b&gt;:Devices&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="120" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="devices-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1399.5" y="1800" as="sourcePoint" />
+            <mxPoint x="1399.5" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- MAIN SUCCESS SCENARIO -->
+        <mxCell id="mss-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;MAIN SUCCESS SCENARIO - ARM SYSTEM&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg1" value="1: selectArmOrDisarm(ARM)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="310" as="sourcePoint" />
+            <mxPoint x="620" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg2" value="2: requestConfirmationAndPIN()" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="350" as="sourcePoint" />
+            <mxPoint x="120" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3" value="3: enterPIN(pin)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="390" as="sourcePoint" />
+            <mxPoint x="620" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4" value="4: verifyPIN(userId, pin)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="430" as="sourcePoint" />
+            <mxPoint x="1070" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg5" value="5: return verified=true" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1070" y="470" as="sourcePoint" />
+            <mxPoint x="620" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg6" value="6: confirmAction()" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="510" as="sourcePoint" />
+            <mxPoint x="620" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg7" value="7: updateMonitoringMode(ARM)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="550" as="sourcePoint" />
+            <mxPoint x="1070" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg8" value="8: activateAllDevices()" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="590" as="sourcePoint" />
+            <mxPoint x="1400" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg9" value="9: return allActivated=true" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1400" y="630" as="sourcePoint" />
+            <mxPoint x="620" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg10" value="10: logEvent('System Armed', userId)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="670" as="sourcePoint" />
+            <mxPoint x="1070" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg11" value="11: displaySuccess('System armed successfully')" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="710" as="sourcePoint" />
+            <mxPoint x="120" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ALTERNATIVE FLOW 1: Incorrect PIN -->
+        <mxCell id="alt1-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 1: Incorrect PIN (Security Alert After 3 Attempts)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="770" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg4a" value="4a: verifyPIN(userId, wrongPIN)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="830" as="sourcePoint" />
+            <mxPoint x="1070" y="830" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg5a" value="5a: return verified=false, attempts=3" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1070" y="870" as="sourcePoint" />
+            <mxPoint x="620" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg6a" value="6a: triggerSecurityAlert('Too many failed attempts')" style="endArrow=block;endFill=1;html=1;strokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="910" as="sourcePoint" />
+            <mxPoint x="1070" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg7a" value="7a: displayError('Too many attempts. Security alert triggered.')" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="950" as="sourcePoint" />
+            <mxPoint x="120" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ALTERNATIVE FLOW 2: Devices Not Ready -->
+        <mxCell id="alt2-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 2: Some Devices Not Ready (Offline)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1010" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg8b" value="8b: activateAllDevices()" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="1070" as="sourcePoint" />
+            <mxPoint x="1400" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg9b" value="9b: return someOffline=[Device5, Device7]" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1400" y="1110" as="sourcePoint" />
+            <mxPoint x="620" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg10b" value="10b: displayWarning('2 devices offline. Force arm or cancel?')" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="1150" as="sourcePoint" />
+            <mxPoint x="120" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg11b" value="11b: confirmForceArm() OR cancel()" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="1190" as="sourcePoint" />
+            <mxPoint x="620" y="1190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ALTERNATIVE FLOW 3: Open Zones -->
+        <mxCell id="alt3-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 3: Open Zones (Door/Window Open)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1250" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg7c" value="7c: checkZoneStatus()" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="1310" as="sourcePoint" />
+            <mxPoint x="1400" y="1310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg8c" value="8c: return openZones=['Front Door', 'Window 2']" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1400" y="1350" as="sourcePoint" />
+            <mxPoint x="620" y="1350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg9c" value="9c: displayWarning('Front Door & Window 2 open. Close or force arm?')" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="1390" as="sourcePoint" />
+            <mxPoint x="120" y="1390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ALTERNATIVE FLOW 4: Entry Delay (Disarm) -->
+        <mxCell id="alt4-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 4: Entry Delay Period (Disarm After Arm)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1450" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg-entry" value="After arming: startEntryDelayCountdown(60s)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="1510" as="sourcePoint" />
+            <mxPoint x="120" y="1510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg-disarm" value="User enters: disarmWithinDelay(pin)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="1550" as="sourcePoint" />
+            <mxPoint x="620" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="note-delay" value="&lt;i&gt;If delay expires&lt;br/&gt;without disarm:&lt;br/&gt;Trigger alarm&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;size=15;align=left;" vertex="1" parent="1">
+          <mxGeometry x="240" y="1560" width="130" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- EXCEPTION: System Communication Failure -->
+        <mxCell id="exc1-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;EXCEPTION 1: Critical System Communication Failure&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1660" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg-comm-fail" value="8': activateAllDevices() - throw CommunicationException" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1400" y="1720" as="sourcePoint" />
+            <mxPoint x="620" y="1720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg-log-critical" value="logCriticalError('Cannot communicate with devices')" style="endArrow=block;endFill=1;html=1;strokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="1760" as="sourcePoint" />
+            <mxPoint x="1070" y="1760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg-notify-admin" value="notifyAdministrator(criticalError)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="620" y="1800" as="sourcePoint" />
+            <mxPoint x="620" y="1800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="footer" value="&lt;b&gt;UC7: Arm/Disarm System - Complete Flows&lt;/b&gt;&lt;br/&gt;MSS: 11 steps | Alt 1: Incorrect PIN (3 attempts, trigger alert) | Alt 2: Devices offline (force arm option) | Alt 3: Open zones (close first or force) | Alt 4: Entry delay | Exception 1: Communication failure" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=#000000;fillColor=#f5f5f5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1840" width="1430" height="50" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

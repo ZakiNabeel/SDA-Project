@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.safenest.controller.devices.DevicesController">
+    <top>
+        <VBox spacing="12" padding="16">
+            <children>
+                <Label text="Devices" styleClass="view-title"/>
+                <HBox spacing="12">
+                    <TextField fx:id="searchField" promptText="Search devices"/>
+                    <ComboBox fx:id="typeFilter" prefWidth="160" promptText="Type"/>
+                    <ComboBox fx:id="statusFilter" prefWidth="160" promptText="Status"/>
+                    <Button text="Add Device" onAction="#addDevice"/>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.55">
+            <items>
+                <VBox spacing="8">
+                    <TableView fx:id="devicesTable">
+                        <columns>
+                            <TableColumn fx:id="nameColumn" text="Name" prefWidth="160"/>
+                            <TableColumn fx:id="typeColumn" text="Type" prefWidth="120"/>
+                            <TableColumn fx:id="zoneColumn" text="Zone" prefWidth="120"/>
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                            <TableColumn fx:id="lastActiveColumn" text="Last Active" prefWidth="140"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="8" padding="0 16 16 16">
+                        <Button fx:id="removeButton" text="Remove" onAction="#removeDevice"/>
+                        <Button fx:id="testButton" text="Test Sensor" onAction="#testDevice"/>
+                    </HBox>
+                </VBox>
+                <VBox spacing="12" padding="16">
+                    <Label text="Device Details" styleClass="view-title"/>
+                    <TextField fx:id="detailNameField" promptText="Name"/>
+                    <TextField fx:id="detailZoneField" promptText="Zone"/>
+                    <ComboBox fx:id="detailModeCombo" promptText="Mode"/>
+                    <TextArea fx:id="detailNotesArea" promptText="Notes" prefRowCount="4"/>
+                    <HBox spacing="8">
+                        <Button fx:id="saveButton" text="Save" onAction="#saveDevice"/>
+                        <Button text="Calibrate" onAction="#calibrateDevice"/>
+                    </HBox>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>
+

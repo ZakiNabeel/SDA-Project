@@ -1,0 +1,241 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" version="28.2.8">
+  <diagram name="Complete SSD - Register Account" id="complete-register">
+    <mxGraphModel dx="1632" dy="791" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Complete Sequence Diagram - Register Account (UC1)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;Includes: Main Success Scenario + All Alternative Flows + Exception Handling&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="200" y="30" width="1200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" value="&lt;b&gt;Admin&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" parent="1" vertex="1">
+          <mxGeometry x="180" y="120" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="199.5" y="1900" as="sourcePoint" />
+            <mxPoint x="199.5" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="system" value="&lt;b&gt;:SafeNest System&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="120" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="system-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="799.5" y="1900" as="sourcePoint" />
+            <mxPoint x="799.5" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;:Database&lt;/b&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="120" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="db-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1299.5" y="1900" as="sourcePoint" />
+            <mxPoint x="1299.5" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mss-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;MAIN SUCCESS SCENARIO&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="40" y="250" width="1400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="msg1" value="1: openCreateAccount()" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="200" y="310" as="sourcePoint" />
+            <mxPoint x="800" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg2" value="2: displayRegistrationForm()" style="endArrow=open;endFill=0;html=1;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="350" as="sourcePoint" />
+            <mxPoint x="200" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg3" value="3: enterApplicantDetails(name, email, loginID, username, password, role)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="200" y="390" as="sourcePoint" />
+            <mxPoint x="800" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg4" value="4: validateFormatAndCheckUniqueness(email, loginID, username)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="430" as="sourcePoint" />
+            <mxPoint x="1300" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg5" value="5: return valid=true" style="endArrow=open;endFill=0;html=1;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1300" y="470" as="sourcePoint" />
+            <mxPoint x="800" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg6" value="6: confirmCreation()" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="200" y="510" as="sourcePoint" />
+            <mxPoint x="800" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg7" value="7: createUserRecord(userDetails)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="550" as="sourcePoint" />
+            <mxPoint x="1300" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg8" value="8: return userId" style="endArrow=open;endFill=0;html=1;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1300" y="590" as="sourcePoint" />
+            <mxPoint x="800" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg9" value="9: assignPermissions(userId, role)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="630" as="sourcePoint" />
+            <mxPoint x="1300" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg10" value="10: generateVerificationTokenAndSendOTP(email, phone)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="670" as="sourcePoint" />
+            <mxPoint x="800" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-async" value="&lt;i&gt;Async: Send OTP&lt;br/&gt;via SMS/Email&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;size=15;align=left;" parent="1" vertex="1">
+          <mxGeometry x="920" y="640" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="msg11" value="11: displaySuccessSummary(userId, verificationRequired)" style="endArrow=open;endFill=0;html=1;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="730" as="sourcePoint" />
+            <mxPoint x="200" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg12" value="12: activateAccount(userId)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="200" y="770" as="sourcePoint" />
+            <mxPoint x="800" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg13" value="13: updateUserStatus(userId, ACTIVE)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="810" as="sourcePoint" />
+            <mxPoint x="1300" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg14" value="14: confirmActivation()" style="endArrow=open;endFill=0;html=1;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="850" as="sourcePoint" />
+            <mxPoint x="200" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alt1-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 1: Invalid Email Format&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="40" y="920" width="1400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1-frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d6b656;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="180" y="970" width="1140" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="msg3a" value="3a: enterApplicantDetails(..., invalidEmail@invalid, ...)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="200" y="1000" as="sourcePoint" />
+            <mxPoint x="800" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg4a" value="4a: validateFormatAndCheckUniqueness(invalidEmail, ...)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="1040" as="sourcePoint" />
+            <mxPoint x="1300" y="1040" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg5a" value="5a: return valid=false, error=&#39;Invalid email format&#39;" style="endArrow=open;endFill=0;html=1;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1300" y="1080" as="sourcePoint" />
+            <mxPoint x="800" y="1080" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg6a" value="6a: displayErrorMessage(&#39;Invalid email format. Please enter valid email.&#39;)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="1120" as="sourcePoint" />
+            <mxPoint x="200" y="1120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-retry" value="&lt;i&gt;System returns to&lt;br/&gt;step 2, allow retry&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;size=15;align=left;" parent="1" vertex="1">
+          <mxGeometry x="400" y="1140" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 2: Duplicate Username or Email&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1230" width="1400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2-frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d6b656;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="180" y="1280" width="1140" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="msg3b" value="3b: enterApplicantDetails(name, existingEmail@example.com, ...)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="200" y="1310" as="sourcePoint" />
+            <mxPoint x="800" y="1310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg4b" value="4b: validateFormatAndCheckUniqueness(existingEmail, ...)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="1350" as="sourcePoint" />
+            <mxPoint x="1300" y="1350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg5b" value="5b: return valid=false, error=&#39;Email already registered&#39;" style="endArrow=open;endFill=0;html=1;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1300" y="1390" as="sourcePoint" />
+            <mxPoint x="800" y="1390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg6b" value="6b: displayErrorMessage(&#39;Email/Username already exists. Please use different.&#39;)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="1430" as="sourcePoint" />
+            <mxPoint x="200" y="1430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alt3-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 3: Admin Cancels Registration&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1540" width="1400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="alt3-frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d6b656;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="180" y="1590" width="1140" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="msg-cancel" value="At any time: cancelRegistration()" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="200" y="1620" as="sourcePoint" />
+            <mxPoint x="800" y="1620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-discard" value="discardChanges()" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="1660" as="sourcePoint" />
+            <mxPoint x="200" y="1660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-cancel" value="&lt;i&gt;Use case ends.&lt;br/&gt;No data saved.&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;size=15;align=left;" parent="1" vertex="1">
+          <mxGeometry x="400" y="1640" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="exc1-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;EXCEPTION 1: Database Connection Failure&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1760" width="1400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="exc1-frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="180" y="1810" width="1140" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="msg-dberr" value="7&#39;: createUserRecord(userDetails)" style="endArrow=block;endFill=1;html=1;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="1840" as="sourcePoint" />
+            <mxPoint x="1300" y="1840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-dberr-ret" value="throw DatabaseException(&#39;Connection failed&#39;)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1300" y="1880" as="sourcePoint" />
+            <mxPoint x="800" y="1880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-syserr" value="displaySystemError(&#39;Registration failed. Please try again later.&#39;)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" parent="1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="800" y="1920" as="sourcePoint" />
+            <mxPoint x="200" y="1920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="footer" value="&lt;b&gt;Use Case 1: Register Account - Complete Flows&lt;/b&gt;&lt;br/&gt;Main Success: Steps 1-14 | Alternative 1: Invalid format | Alternative 2: Duplicate data | Alternative 3: Cancellation | Exception 1: DB failure" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=#000000;fillColor=#f5f5f5;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1970" width="1400" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,246 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="24.0.0">
+  <diagram name="Complete SSD - Configure Device" id="complete-config">
+    <mxGraphModel dx="2200" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Complete Sequence Diagram - Configure Device Settings (UC6)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;Includes: Main Success + Alternative Flows + Exception Handling&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="1200" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="actor" value="&lt;b&gt;User&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="120" width="40" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="actor-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="119.5" y="1500" as="sourcePoint" />
+            <mxPoint x="119.5" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="system" value="&lt;b&gt;:System&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="120" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="system-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="639.5" y="1500" as="sourcePoint" />
+            <mxPoint x="639.5" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="device" value="&lt;b&gt;:Device&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="120" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="device-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1079.5" y="1500" as="sourcePoint" />
+            <mxPoint x="1079.5" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="db" value="&lt;b&gt;:Database&lt;/b&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="120" width="100" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="db-lifeline" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1409.5" y="1500" as="sourcePoint" />
+            <mxPoint x="1409.5" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- MAIN SUCCESS SCENARIO -->
+        <mxCell id="mss-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;MAIN SUCCESS SCENARIO&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg1" value="1: selectDeviceSettings()" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="310" as="sourcePoint" />
+            <mxPoint x="640" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg2" value="2: displayDeviceList()" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="350" as="sourcePoint" />
+            <mxPoint x="120" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg3" value="3: selectDevice(deviceId)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="390" as="sourcePoint" />
+            <mxPoint x="640" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg4" value="4: getCurrentConfiguration(deviceId)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="430" as="sourcePoint" />
+            <mxPoint x="1080" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg5" value="5: return config(alertEnabled=true, checkInterval=60s, brightness=80%)" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1080" y="470" as="sourcePoint" />
+            <mxPoint x="640" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg6" value="6: displayConfigurationForm(currentConfig)" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="510" as="sourcePoint" />
+            <mxPoint x="120" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg7" value="7: modifySettings(checkInterval=30s, brightness=100%)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="550" as="sourcePoint" />
+            <mxPoint x="640" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg8" value="8: validateSettings(newSettings)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="590" as="sourcePoint" />
+            <mxPoint x="640" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg9" value="9: applyConfigurationToDevice(deviceId, newSettings)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="630" as="sourcePoint" />
+            <mxPoint x="1080" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg10" value="10: return success" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1080" y="670" as="sourcePoint" />
+            <mxPoint x="640" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg11" value="11: saveToDatabase(deviceId, newSettings)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="710" as="sourcePoint" />
+            <mxPoint x="1410" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg12" value="12: displaySuccess('Configuration applied successfully')" style="endArrow=open;endFill=0;html=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="750" as="sourcePoint" />
+            <mxPoint x="120" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ALTERNATIVE FLOW 1: Invalid Settings -->
+        <mxCell id="alt1-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 1: Invalid Settings&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="810" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg8a" value="8a: validateSettings() - checkInterval=5s (too low)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="870" as="sourcePoint" />
+            <mxPoint x="640" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg9a" value="9a: displayValidationErrors('Check interval min: 10s, max: 300s')" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="910" as="sourcePoint" />
+            <mxPoint x="120" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ALTERNATIVE FLOW 2: Device Offline -->
+        <mxCell id="alt2-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 2: Device Offline (Queue for Later)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="970" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg9b" value="9b: applyConfigurationToDevice(deviceId, newSettings)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="1030" as="sourcePoint" />
+            <mxPoint x="1080" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg10b" value="10b: timeout (device offline)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1080" y="1070" as="sourcePoint" />
+            <mxPoint x="640" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg11b" value="11b: queueSettingsForLaterApplication(deviceId, settings)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="1110" as="sourcePoint" />
+            <mxPoint x="1410" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg12b" value="12b: displayInfo('Device offline. Settings queued, will apply when online.')" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="1150" as="sourcePoint" />
+            <mxPoint x="120" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ALTERNATIVE FLOW 3: Partial Application -->
+        <mxCell id="alt3-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 3: Partial Application (Some Settings Failed)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1210" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg10c" value="10c: return partial(checkInterval=OK, brightness=FAILED)" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="1080" y="1270" as="sourcePoint" />
+            <mxPoint x="640" y="1270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg11c" value="11c: displayPartialSuccess('Check interval updated. Brightness update failed.')" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF6600;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="1310" as="sourcePoint" />
+            <mxPoint x="120" y="1310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="note-retry" value="&lt;i&gt;User can retry&lt;br/&gt;failed settings&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;size=15;align=left;" vertex="1" parent="1">
+          <mxGeometry x="240" y="1320" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- ALTERNATIVE FLOW 4: User Cancels -->
+        <mxCell id="alt4-label" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;ALTERNATIVE FLOW 4: User Cancels Changes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1400" width="1430" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg-cancel" value="At step 7: cancel()" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="1460" as="sourcePoint" />
+            <mxPoint x="640" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="msg-discard" value="discardChanges()" style="endArrow=open;endFill=0;html=1;dashed=1;strokeColor=#FF0000;" edge="1" parent="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="640" y="1500" as="sourcePoint" />
+            <mxPoint x="120" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="footer" value="&lt;b&gt;UC6: Configure Device Settings - Complete Flows&lt;/b&gt;&lt;br/&gt;MSS: 12 steps | Alt 1: Invalid settings (show validation errors) | Alt 2: Device offline (queue for later) | Alt 3: Partial success (some settings failed) | Alt 4: User cancels" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=#000000;fillColor=#f5f5f5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1540" width="1430" height="50" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,258 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" version="28.2.8">
+  <diagram name="Class Diagram with GRASP" id="class-diagram-grasp">
+    <mxGraphModel dx="6936" dy="1908" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="2400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 28px;&quot;&gt;HOME SECURITY SYSTEM - CLASS DIAGRAM WITH GRASP PATTERNS&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="30" width="2200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-box" value="&lt;b style=&quot;font-size: 14px;&quot;&gt;GRASP PATTERNS APPLIED:&lt;/b&gt;&lt;br&gt;&lt;b&gt;Controller:&lt;/b&gt; Orange boxes - handle system operations&lt;br&gt;&lt;b&gt;Information Expert:&lt;/b&gt; Green boxes - manage their own data&lt;br&gt;&lt;b&gt;Creator:&lt;/b&gt; Shown by composition relationships&lt;br&gt;&lt;b&gt;Pure Fabrication:&lt;/b&gt; Purple boxes - service/utility classes&lt;br&gt;&lt;b&gt;Low Coupling/High Cohesion:&lt;/b&gt; Clear responsibilities&lt;br&gt;&lt;b&gt;Polymorphism:&lt;/b&gt; Inheritance hierarchies" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#000000;fillColor=#fff4e6;" parent="1" vertex="1">
+          <mxGeometry x="50" y="40" width="480" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="controller-label" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;«CONTROLLER LAYER» (GRASP: Controller)&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="600" y="120" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-controller" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Controller&amp;gt;&amp;gt;&lt;br/&gt;AuthenticationController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- authService: AuthenticationService&lt;br/&gt;- sessionManager: SessionManager&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ handleLogin(loginID, password): Session&lt;br/&gt;+ handleOTPVerification(otp): boolean&lt;br/&gt;+ handleLogout(sessionId): void&lt;br/&gt;+ handleRegisterAccount(userDetails): User&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="110" y="410" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="device-controller" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Controller&amp;gt;&amp;gt;&lt;br/&gt;DeviceController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- deviceRegistry: DeviceRegistry&lt;br/&gt;- eventLogger: EventLogger&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ handleEnrolDevice(deviceInfo): Device&lt;br/&gt;+ handleRemoveDevice(deviceId): boolean&lt;br/&gt;+ handleConfigureDevice(settings): void&lt;br/&gt;+ handleCalibrateSensor(sensorId): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="970" y="260" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="system-controller" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Controller&amp;gt;&amp;gt;&lt;br/&gt;SystemController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- home: Home&lt;br/&gt;- eventLogger: EventLogger&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ handleArmSystem(pin): boolean&lt;br/&gt;+ handleDisarmSystem(pin): boolean&lt;br/&gt;+ handleViewDashboard(): DashboardData&lt;br/&gt;+ handleScheduleAction(schedule): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="425" y="290" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-controller" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Controller&amp;gt;&amp;gt;&lt;br/&gt;AlertController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- notificationService: NotificationService&lt;br/&gt;- alertRuleEngine: AlertRuleEngine&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ handleConfigureAlertRules(rules): void&lt;br/&gt;+ handleAcknowledgeAlert(alertId): void&lt;br/&gt;+ handleReceiveAlert(alert): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="1410" y="160" width="300" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-label" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;«DOMAIN LAYER» (GRASP: Information Expert)&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="-480" y="490" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="user-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;User&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- userId: int&lt;br/&gt;- name: string&lt;br/&gt;- email: string&lt;br/&gt;- password: string&lt;br/&gt;- pin: string&lt;br/&gt;- role: UserRole&lt;br/&gt;- status: AccountStatus&lt;br/&gt;- phone: string&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ validateCredentials(pwd): boolean&lt;br/&gt;+ verifyPIN(pin): boolean&lt;br/&gt;+ updateProfile(details): void&lt;br/&gt;+ hasPermission(action): boolean&lt;br/&gt;+ isActive(): boolean&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="-270" y="540" width="250" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="home-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Home&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- homeId: int&lt;br/&gt;- address: string&lt;br/&gt;- systemMode: SystemMode&lt;br/&gt;- devices: List&amp;lt;Device&amp;gt;&lt;br/&gt;- zones: List&amp;lt;Zone&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ armSystem(): boolean&lt;br/&gt;+ disarmSystem(): boolean&lt;br/&gt;+ addDevice(device): void&lt;br/&gt;+ removeDevice(deviceId): boolean&lt;br/&gt;+ getSystemStatus(): Status&lt;br/&gt;+ createZone(name): Zone&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="440" y="800" width="250" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Sensor&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- sensorId: int&lt;br/&gt;- sensorType: SensorType&lt;br/&gt;- sensitivity: int&lt;br/&gt;- threshold: double&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ calibrate(): void&lt;br/&gt;+ testSensor(): boolean&lt;br/&gt;+ detectActivity(): Event&lt;br/&gt;+ setSensitivity(level): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="850" y="1180" width="230" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="camera-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Camera&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- resolution: string&lt;br/&gt;- recordingMode: string&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ startRecording(): void&lt;br/&gt;+ stopRecording(): void&lt;br/&gt;+ captureSnapshot(): Image&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="590" y="1190" width="180" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="event-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Event&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- eventId: int&lt;br/&gt;- eventType: EventType&lt;br/&gt;- timestamp: DateTime&lt;br/&gt;- result: string&lt;br/&gt;- severity: Severity&lt;br/&gt;- deviceId: int&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ shouldTriggerAlert(): boolean&lt;br/&gt;+ getSeverity(): Severity&lt;br/&gt;+ getDetails(): string&lt;br/&gt;+ archive(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="1170" y="470" width="220" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Alert&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- alertId: int&lt;br/&gt;- alertType: string&lt;br/&gt;- status: AlertStatus&lt;br/&gt;- timestamp: DateTime&lt;br/&gt;- escalated: boolean&lt;br/&gt;- responseTime: DateTime&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ acknowledge(): void&lt;br/&gt;+ escalate(): void&lt;br/&gt;+ isAcknowledged(): boolean&lt;br/&gt;+ getResponseTime(): Duration&lt;br/&gt;+ sendNotifications(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="1380" y="790" width="240" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="alertrule-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;AlertRule&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- ruleId: int&lt;br/&gt;- condition: string&lt;br/&gt;- priority: int&lt;br/&gt;- activeFrom: Time&lt;br/&gt;- activeTo: Time&lt;br/&gt;- channels: List&amp;lt;Channel&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ evaluateCondition(event): boolean&lt;br/&gt;+ isActive(): boolean&lt;br/&gt;+ getNotificationChannels(): List&lt;br/&gt;+ updateRule(details): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="1630" y="450" width="250" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="channel-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;NotificationChannel&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- channelId: int&lt;br/&gt;- channelType: ChannelType&lt;br/&gt;- isEnabled: boolean&lt;br/&gt;- recipient: string&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ send(message): boolean&lt;br/&gt;+ enable(): void&lt;br/&gt;+ disable(): void&lt;br/&gt;+ isAvailable(): boolean&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="2060" y="460" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="notification-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Notification&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- notificationId: int&lt;br/&gt;- message: string&lt;br/&gt;- sentAt: DateTime&lt;br/&gt;- deliveryStatus: Status&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ getDeliveryStatus(): Status&lt;br/&gt;+ retry(): void&lt;br/&gt;+ markAsDelivered(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="2010" y="900" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Schedule&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- scheduleId: int&lt;br/&gt;- action: SystemAction&lt;br/&gt;- time: DateTime&lt;br/&gt;- recurrence: string&lt;br/&gt;- isActive: boolean&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ execute(): void&lt;br/&gt;+ shouldExecute(): boolean&lt;br/&gt;+ activate(): void&lt;br/&gt;+ deactivate(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="165" y="1160" width="250" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Zone&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- zoneId: int&lt;br/&gt;- name: string&lt;br/&gt;- description: string&lt;br/&gt;- devices: List&amp;lt;Device&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ addDevice(device): void&lt;br/&gt;+ removeDevice(deviceId): void&lt;br/&gt;+ getDevices(): List&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="1085" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="session-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Session&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- sessionId: int&lt;br/&gt;- userId: int&lt;br/&gt;- loginTime: DateTime&lt;br/&gt;- logoutTime: DateTime&lt;br/&gt;- ipAddress: string&lt;br/&gt;- isActive: boolean&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ isValid(): boolean&lt;br/&gt;+ terminate(): void&lt;br/&gt;+ renew(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="-270" y="980" width="250" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="service-label" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;«SERVICE LAYER» (GRASP: Pure Fabrication)&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="860" y="1630" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-service" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;br/&gt;AuthenticationService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- passwordHasher: PasswordHasher&lt;br/&gt;- otpGenerator: OTPGenerator&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ authenticate(id, pwd): User&lt;br/&gt;+ generateOTP(user): string&lt;br/&gt;+ verifyOTP(otp, user): boolean&lt;br/&gt;+ hashPassword(pwd): string&lt;br/&gt;+ validatePassword(pwd, hash): boolean&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="-70" y="1530" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="notification-service" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;br/&gt;NotificationService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- smsProvider: SMSProvider&lt;br/&gt;- emailProvider: EmailProvider&lt;br/&gt;- pushProvider: PushProvider&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ sendNotification(alert, channels): void&lt;br/&gt;+ sendSMS(number, msg): boolean&lt;br/&gt;+ sendEmail(email, msg): boolean&lt;br/&gt;+ sendPush(token, msg): boolean&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="1420" y="1395" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="device-registry" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;br/&gt;DeviceRegistry&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- registeredDevices: Map&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ discoverDevice(identifier): Device&lt;br/&gt;+ registerDevice(device): boolean&lt;br/&gt;+ unregisterDevice(deviceId): boolean&lt;br/&gt;+ validateDevice(device): boolean&lt;br/&gt;+ initiateKeyExchange(device): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="670" y="1380" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="event-logger" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;br/&gt;EventLogger&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- repository: EventRepository&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ logEvent(event): void&lt;br/&gt;+ logAudit(action, userId): void&lt;br/&gt;+ getEventHistory(filter): List&lt;br/&gt;+ exportLogs(format, range): File&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="1000" y="1380" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-rule-engine" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;br/&gt;AlertRuleEngine&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- rules: List&amp;lt;AlertRule&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ evaluateEvent(event): Alert&lt;br/&gt;+ loadRules(homeId): void&lt;br/&gt;+ addRule(rule): void&lt;br/&gt;+ removeRule(ruleId): void&lt;br/&gt;+ matchRules(event): List&amp;lt;Rule&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="1800" y="1400" width="280" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="session-manager" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;br/&gt;SessionManager&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- activeSessions: Map&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ createSession(user): Session&lt;br/&gt;+ validateSession(sessionId): boolean&lt;br/&gt;+ terminateSession(sessionId): void&lt;br/&gt;+ cleanupExpiredSessions(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="270" y="1530" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-ctrl-to-service" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="auth-controller" target="auth-service" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-ctrl-to-session" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="auth-controller" target="session-manager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="device-ctrl-to-registry" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="device-controller" target="device-registry" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="device-ctrl-to-logger" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="device-controller" target="event-logger" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="system-ctrl-to-home" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="system-controller" target="home-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-ctrl-to-notif" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="alert-controller" target="notification-service" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-ctrl-to-engine" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="alert-controller" target="alert-rule-engine" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-home-rel" value="" style="endArrow=none;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="user-class" target="home-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-home-label" value="1  owns  1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="user-home-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="home-device-rel" value="" style="endArrow=none;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="home-class" target="device-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="home-device-label" value="1  contains  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="home-device-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="device-sensor-inh" value="" style="endArrow=block;endSize=16;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="sensor-class" target="device-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="device-camera-inh" value="" style="endArrow=block;endSize=16;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="camera-class" target="device-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="device-event-rel" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="device-class" target="event-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="device-event-label" value="1  triggers  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="device-event-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="event-alert-rel" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="event-class" target="alert-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="event-alert-label" value="1  generates  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="event-alert-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alert-rule-rel" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="alertrule-class" target="alert-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-rule-label" value="1  triggers  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="alert-rule-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rule-channel-rel" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="alertrule-class" target="channel-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-channel-label" value="1  uses  1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="rule-channel-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alert-notif-rel" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="alert-class" target="notification-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-notif-label" value="1  sends  1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="alert-notif-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notif-channel-rel" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="notification-class" target="channel-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-channel-label" value="1..*  via  1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="notif-channel-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="home-schedule-rel" value="" style="endArrow=none;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="home-class" target="schedule-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="home-schedule-label" value="1  has  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="home-schedule-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="home-zone-rel" value="" style="endArrow=none;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="home-class" target="zone-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="home-zone-label" value="1  has  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="home-zone-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-session-rel" value="" style="endArrow=none;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="user-class" target="session-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-session-label" value="1  has  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="user-session-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-alert-rel" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="device-class" target="alert-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-device-rel" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="zone-class" target="device-class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-device-label" value="1  contains  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="zone-device-rel" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="grasp-annotation-1" value="&lt;b&gt;GRASP: INFORMATION EXPERT&lt;/b&gt;&lt;br/&gt;Each domain class manages&lt;br/&gt;its own data and operations" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#82b366;fillColor=#d5e8d4;fontStyle=2" parent="1" vertex="1">
+          <mxGeometry x="2470" y="530" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="grasp-annotation-2" value="&lt;b&gt;GRASP: CONTROLLER&lt;/b&gt;&lt;br/&gt;Controllers coordinate&lt;br/&gt;use case operations" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#d79b00;fillColor=#ffe6cc;fontStyle=2" parent="1" vertex="1">
+          <mxGeometry x="1920" y="170" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="grasp-annotation-3" value="&lt;b&gt;GRASP: PURE FABRICATION&lt;/b&gt;&lt;br/&gt;Service classes don&#39;t represent&lt;br/&gt;domain concepts but provide&lt;br/&gt;essential functionality" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#9673a6;fillColor=#e1d5e7;fontStyle=2" parent="1" vertex="1">
+          <mxGeometry x="2630" y="1120" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="grasp-annotation-4" value="&lt;b&gt;GRASP: CREATOR&lt;/b&gt;&lt;br/&gt;Home creates Devices, Zones,&lt;br/&gt;Schedules (composition)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#666666;fillColor=#f5f5f5;fontStyle=2;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="2470" y="640" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="grasp-annotation-5" value="&lt;b&gt;GRASP: LOW COUPLING&lt;/b&gt;&lt;br/&gt;Controllers depend on&lt;br/&gt;services, not on each other" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#666666;fillColor=#f5f5f5;fontStyle=2;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="1920" y="260" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="grasp-annotation-6" value="&lt;b&gt;GRASP: HIGH COHESION&lt;/b&gt;&lt;br/&gt;Each service has focused&lt;br/&gt;responsibility (auth, notifications,&lt;br/&gt;device mgmt, logging)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#666666;fillColor=#f5f5f5;fontStyle=2;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="2630" y="1230" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="grasp-annotation-7" value="&lt;b&gt;GRASP: POLYMORPHISM&lt;/b&gt;&lt;br/&gt;Device is abstract - Sensor,&lt;br/&gt;Camera inherit &amp;amp; override&lt;br/&gt;behavior" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#666666;fillColor=#f5f5f5;fontStyle=2;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="2470" y="740" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="grasp-annotation-8" value="&lt;b&gt;GRASP: INDIRECTION&lt;/b&gt;&lt;br/&gt;Services act as intermediaries&lt;br/&gt;between controllers and&lt;br/&gt;external systems" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;strokeColor=#666666;fillColor=#f5f5f5;fontStyle=2;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="2590" y="980" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="&lt;b&gt;Home Security System - Class Diagram&lt;/b&gt;&lt;br/&gt;Authors: Zaki Nabeel (23I-0508), Shehryar Faisal (23I-0604), Muhammad Sameer (23I-0634)&lt;br/&gt;CS-D 2023 | SE Deliverable 5" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="2080" y="1470" width="1200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="0J4pjzTPxnL0Vx0pCfZT-1" value="" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="user-class" target="device-class">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-20" y="650" as="sourcePoint" />
+            <mxPoint x="1290" y="735" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="0J4pjzTPxnL0Vx0pCfZT-2" value="1..*  receives  0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="0J4pjzTPxnL0Vx0pCfZT-1">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="device-class" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Device&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- deviceId: int&lt;br/&gt;- deviceType: DeviceType&lt;br/&gt;- name: string&lt;br/&gt;- status: DeviceStatus&lt;br/&gt;- location: string&lt;br/&gt;- model: string&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ activate(): void&lt;br/&gt;+ deactivate(): void&lt;br/&gt;+ getStatus(): DeviceStatus&lt;br/&gt;+ performHealthCheck(): boolean&lt;br/&gt;+ updateFirmware(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=11;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="720" y="625" width="230" height="220" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
